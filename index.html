@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>建筑变化标签复核</title>
+<link rel="stylesheet" href="review.css">
+<script defer src="cases.js"></script>
+<script defer src="review.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-inner">
+    <a class="brand" href="#guide">建筑变化标签复核</a>
+    <span id="progress-text"></span>
+  </div>
+</header>
+<main>
+  <p id="storage-warning" class="notice" hidden>浏览器暂时无法保存进度。切换案例时仍会保留填写内容，请在关闭或刷新网页前完成导出。</p>
+  <noscript><p class="notice">请启用 JavaScript 以填写复核结果。</p></noscript>
+  <article id="guide">
+<h1>建筑变化标签复核指南</h1>
+<p>请独立判断青色矩形内的建筑变化标注是否与两期影像相符。框外只供理解环境。每张图单独填写，不查来源、不与他人讨论、不参看过去记录。</p>
+<h2>读图</h2>
+<ol><li>点击「开始复核」，按网页顺序逐项查看编号和对应复核图。先看上排左 A、右 B。对照道路交叉口与邻屋排除整体位移，寻找清晰的建筑新增、拆除或实体扩建。</li>
+<li>再看左下标签。白色代表标为变化，黑色代表未标变化。右下是 B 与变化标签的粉色叠加，拆除也应对照 A。橙色表示非标准像素值，不能单凭颜色判错。</li>
+<li>四格位置相同。青框只标范围，靠图边时以图边为准。可放大核对，像素锯齿、季节、阴影、车辆、植被、屋顶颜色、施工裸地本身均不足以证明建筑变化。</li></ol>
+<h2>每个案例只选一种判断</h2>
+<ul><li><b>确认有误</b>　框内至少一处有明确矛盾。类型必填且只选一项。<b>漏标</b> 指明确新增或消失的建筑未标，<b>误标</b> 指明确未变化处被标变化，<b>边界</b> 指变化建筑已标但轮廓明显多出或缺失，超出邻近配准偏差。多种明确错误共存选 <b>混合</b>。其余能具体说明的明确错误选 <b>其他</b>。</li>
+<li><b>未见错误</b>　影像清晰且标注与变化相符，或两期均无建筑变化且未标。轻微描边差异未超出局部对齐误差时不判错。类型留空。</li>
+<li><b>无法判断</b>　遮挡、模糊、错位、截断或建筑身份不清使关键矛盾无法核实，且无其他明确错误。类型留空。不要猜测。</li></ul>
+<h2>填写与交回</h2>
+<p>在案例页选择「判断」，仅在「确认有误」时选择「类型」。每个案例的<b>依据</b>必填，写明框内方位、A 与 B 的可见差异、标签是否覆盖或不确定的原因。示例句式为“框内〔位置〕，A 见〔特征〕，B 见〔特征〕，标签〔覆盖情况〕，故〔理由〕”。不填姓名，不用公式。</p>
+<p>切换案例时，已填写的内容会保存在当前浏览器，可返回查看和修改。建议每 25 项休息。所有案例填写完整后，点击「导出 CSV」，将下载的 UTF-8 CSV 文件交回复核组织者。图片无法打开或编号不符时，暂停并联系组织者，不自行补号。</p>
+    <a id="start" class="button primary" href="#Q762862">开始复核</a>
+    <a id="resume" class="button" hidden>继续未完成案例</a>
+  </article>
+  <section id="case" hidden aria-labelledby="case-id">
+    <div class="case-header">
+      <div>
+        <p id="position" class="muted"></p>
+        <h1 id="case-id" tabindex="-1"></h1>
+      </div>
+      <nav class="navigation" aria-label="案例导航">
+        <a id="previous" class="button"></a>
+        <a id="next" class="button primary">下一个案例</a>
+      </nav>
+    </div>
+    <div class="case-layout">
+      <figure class="card">
+        <img id="image" alt="">
+        <figcaption>
+          <p id="image-error" class="notice" role="alert" hidden>复核图无法加载，请刷新网页，或联系复核组织者。</p>
+          <a id="full-image" target="_blank" rel="noopener">查看原图（新标签页）</a>
+        </figcaption>
+      </figure>
+      <form id="review-form" autocomplete="off">
+        <label for="judgment">判断 <span class="muted">必填</span></label>
+        <select id="judgment" required>
+          <option value="">请选择判断</option>
+          <option>确认有误</option><option>未见错误</option><option>无法判断</option>
+        </select>
+        <label for="kind">类型 <span id="kind-hint" class="muted"></span></label>
+        <select id="kind" aria-describedby="kind-hint">
+          <option value="">请选择类型</option>
+          <option>漏标</option><option>误标</option><option>边界</option><option>混合</option><option>其他</option>
+        </select>
+        <label for="evidence">依据 <span class="muted">必填</span></label>
+        <textarea id="evidence" rows="5" required aria-describedby="evidence-hint"></textarea>
+        <p id="evidence-hint" class="muted">写明框内位置、A 与 B 的可见差异，以及标签覆盖情况或无法判断的原因。</p>
+        <p id="case-status" class="case-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+  <section id="export-panel" class="export-panel" hidden>
+    <h2 id="export-title"></h2>
+    <p id="export-info"></p>
+    <button id="export" class="primary" type="button" hidden>导出 CSV</button>
+    <a id="incomplete" class="button" hidden>前往首个未完成案例</a>
+  </section>
+</main>
+</body>
+</html>
