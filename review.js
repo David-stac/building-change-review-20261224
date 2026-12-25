@@ -1,8 +1,11 @@
 "use strict";
 
 const ids = window.reviewCases;
-const storageKey = "levir-native-b7-single-2026-12-24";
 const get = (id) => document.getElementById(id);
+const secondReviewer = new URLSearchParams(location.search).get("reviewer") === "2";
+const storageKey = "levir-native-b7-single-2026-12-24" + (secondReviewer ? "-reviewer-2" : "");
+const reviewerLabel = secondReviewer ? " · 第二位复核员" : "";
+get("brand").textContent += reviewerLabel;
 const judgment = get("judgment");
 const kind = get("kind");
 const evidence = get("evidence");
@@ -97,9 +100,9 @@ function showPage(focusHeading) {
     get("previous").href = active === 0 ? "#guide" : `#${ids[active - 1]}`;
     get("next").hidden = active === ids.length - 1;
     if (!get("next").hidden) get("next").href = `#${ids[active + 1]}`;
-    document.title = `${id} · 建筑变化标签复核`;
+    document.title = `${id} · 建筑变化标签复核${reviewerLabel}`;
   } else {
-    document.title = "建筑变化标签复核指南";
+    document.title = "建筑变化标签复核指南" + reviewerLabel;
   }
   updateStatus();
   if (focusHeading) {
@@ -130,7 +133,7 @@ get("export").addEventListener("click", () => {
   const url = URL.createObjectURL(file);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "review.csv";
+  link.download = secondReviewer ? "review-reviewer-2.csv" : "review.csv";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
